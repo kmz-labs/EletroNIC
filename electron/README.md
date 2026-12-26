@@ -23,7 +23,7 @@ usuário, não no arquivo).
 Sem assinatura digital nesta fase: o SmartScreen pode avisar. Confira a
 fonte oficial KMZ e o SHA256 antes de executar.
 
-## Linux (AppImage) — teste local
+## Linux (AppImage) — primeira versão
 
 Build Linux via o mesmo Electron, gerando `EletroNIC-linux-x64.AppImage`:
 
@@ -37,3 +37,5 @@ cd electron && npm install && npm run build:linux
 O AppImage roda sem instalar (basta dar permissão de execução). No
 Fedora/KDE Wayland, abrir com `--ozone-platform-hint=auto` usa o
 Wayland nativo; sem a flag ele cai no XWayland da sessão.
+
+> Primeira versão Linux: pode conter erros. Envie seu feedback para a KMZ.
