@@ -22,3 +22,18 @@ usuário, não no arquivo).
 
 Sem assinatura digital nesta fase: o SmartScreen pode avisar. Confira a
 fonte oficial KMZ e o SHA256 antes de executar.
+
+## Linux (AppImage) — teste local
+
+Build Linux via o mesmo Electron, gerando `EletroNIC-linux-x64.AppImage`:
+
+```bash
+node scripts/prepare-www.mjs
+cp -r www electron/www
+cp assets/icon-512.png electron/build/icon.png
+cd electron && npm install && npm run build:linux
+```
+
+O AppImage roda sem instalar (basta dar permissão de execução). No
+Fedora/KDE Wayland, abrir com `--ozone-platform-hint=auto` usa o
+Wayland nativo; sem a flag ele cai no XWayland da sessão.

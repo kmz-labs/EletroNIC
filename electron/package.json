@@ -2,14 +2,16 @@
   "name": "eletronic-windows",
   "version": "1.0.7",
   "private": true,
-  "description": "EletroNIC para Windows (Electron) — instalador NSIS e portátil",
+  "description": "EletroNIC para Windows e Linux (Electron)",
   "main": "main.cjs",
   "author": "KMZ",
   "license": "UNLICENSED",
   "scripts": {
     "build:win": "electron-builder --win nsis portable --x64 --publish never",
     "build:installer": "electron-builder --win nsis --x64 --publish never",
-    "build:portable": "electron-builder --win portable --x64 --publish never"
+    "build:portable": "electron-builder --win portable --x64 --publish never",
+    "build:linux": "electron-builder --linux AppImage --x64 --publish never",
+    "start": "electron ."
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -65,6 +67,33 @@
     },
     "portable": {
       "artifactName": "EletroNIC-windows-portable-x64.exe"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "synopsis": "Eletrônica digital para estudantes",
+      "description": "EletroNIC — portas lógicas, tabela verdade, Karnaugh, circuito, conversor de bases e pinagem TTL.",
+      "desktop": {
+        "entry": {
+          "Name": "EletroNIC",
+          "Comment": "Eletrônica digital para estudantes",
+          "Categories": "Education;Science;",
+          "StartupWMClass": "com.kmz.eletronic"
+        }
+      },
+      "syncDesktopName": true
+    },
+    "appImage": {
+      "artifactName": "EletroNIC-linux-x64.AppImage"
     }
-  }
+  },
+  "desktopName": "com.kmz.eletronic.desktop"
 }
