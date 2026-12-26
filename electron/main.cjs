@@ -169,6 +169,26 @@ async function sendSupportTicket(_event, templateParams) {
   }
 }
 
+// PDF no Windows: salvar pelo processo principal, sem depender de download
+// de blob/will-download (que podia não gerar arquivo). Nome único em
+// Downloads para nunca falhar/sobrescrever um PDF anterior de mesmo nome.
+async function savePdfFile(_event, filename, bytes) {
+  const data = Buffer.from(bytes || []);
+  if (data.length < 5 || data.length > 20 * 1024 * 1024 || data.subarray(0, 4).toString() !== '%PDF') {
+    throw new Error('PDF inválido');
+  }
+  let name = path.basename(String(filename || 'eletronic.pdf')).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_');
+  if (!/\.pdf$/i.test(name)) name += '.pdf';
+  const dir = app.getPath('downloads');
+  await fs.promises.mkdir(dir, { recursive: true });
+  const base = name.replace(/\.pdf$/i, '');
+  let target = path.join(dir, name);
+  for (let i = 1; fs.existsSync(target); i++) target = path.join(dir, `${base} (${i}).pdf`);
+  await fs.promises.writeFile(target, data, { flag: 'wx' });
+  return { ok: true, filename: path.basename(target), path: target };
+}
+ipcMain.handle('kmz-export:save-pdf', savePdfFile);
+
 ipcMain.handle('kmz-support:send-ticket', sendSupportTicket);
 
 const gotLock = app.requestSingleInstanceLock();

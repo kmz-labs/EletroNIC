@@ -78,3 +78,13 @@ test('windows: suporte Volt envia pelo processo principal com fallback', () => {
   assert.match(support, /mailto:kmzsuportt1@gmail\.com/, 'fallback por e-mail mantido');
   assert.doesNotMatch(main, /accessToken|EMAILJS_PRIVATE|privateKey/, 'sem segredo novo');
 });
+
+test('windows: PDF salva pelo processo principal (circuito/tabela/mapa)', () => {
+  const main = readFileSync('electron/main.cjs', 'utf8');
+  const preload = readFileSync('electron/preload.cjs', 'utf8');
+  const exp = readFileSync('js/export.js', 'utf8');
+  assert.match(main, /ipcMain\.handle\('kmz-export:save-pdf'/);
+  assert.match(preload, /exposeInMainWorld\('kmzExport'/);
+  assert.match(exp, /window\.kmzExport\.savePdf/);
+  assert.match(exp, /drawCircuit\(expr\)/, 'circuito redesenhado antes de exportar');
+});

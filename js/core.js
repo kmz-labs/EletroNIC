@@ -3,7 +3,7 @@ const EMAILJS_PUBLIC_KEY = "Kgh--G2bCKQhGtGc0";
 const EMAILJS_SERVICE_ID = "service_e3x7nst";
 const EMAILJS_TEMPLATE_ID = "template_aes7hzm";
 
-const APP_VERSION = "1.0.6";
+const APP_VERSION = "1.0.7";
 // --- GLOBAL STATE ---
 let lastCalculatedEquation = "";
 console.log("EletroNIC Iniciado. Copyright © 2026 KMZ. Todos os direitos reservados.");

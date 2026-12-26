@@ -349,6 +349,15 @@ async function deliverPDF(doc, filename, canvas) {
             ? rawBlob
             : new Blob([rawBlob], { type: 'application/pdf' });
 
+        // 0) Windows/Electron: processo principal grava em Downloads.
+        // Mesmo caminho para circuito, tabela e mapa K.
+        if (typeof window !== 'undefined' && window.kmzExport && window.kmzExport.savePdf) {
+            const bytes = new Uint8Array(await blob.arrayBuffer());
+            const saved = await window.kmzExport.savePdf(filename, bytes);
+            alert('PDF salvo em Downloads: ' + (saved.filename || filename));
+            return;
+        }
+
         // 1) Tenta salvar o arquivo de verdade e abrir via Intent nativo do Android —
         // caminho mais confiável dentro de um app Cordova (não depende de APIs de
         // navegador que o WebView pode não suportar).
@@ -425,8 +434,12 @@ function exportKMapPDF(btn) {
 }
 
 function exportCircuitPDF(btn) {
+    const expr = document.getElementById('circuit-expression-display').innerText.trim();
+    if (!expr) { alert('Gere um circuito primeiro (exemplo, Tabela ou Mapa K) e depois exporte o PDF.'); return; }
+    // Redesenha antes de exportar: canvas ainda em branco/redimensionado
+    // gerava PDF vazio ou nenhum arquivo perceptível no Windows.
+    if (typeof drawCircuit === 'function') drawCircuit(expr);
     const raw = document.getElementById('circuit-canvas');
-    const expr = document.getElementById('circuit-expression-display').innerText;
     const canvas = addExpressionHeader(raw, expr, 'light');
     exportCanvasToPDF(canvas, 'Diagrama Lógico - EletroNIC', btn);
 }
