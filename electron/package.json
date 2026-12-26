@@ -1,6 +1,6 @@
 {
   "name": "eletronic-windows",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "description": "EletroNIC para Windows (Electron) — instalador NSIS e portátil",
   "main": "main.cjs",
@@ -21,6 +21,7 @@
     "asar": true,
     "files": [
       "main.cjs",
+      "preload.cjs",
       "package.json",
       "www/**/*"
     ],

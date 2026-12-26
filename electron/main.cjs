@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { app, BrowserWindow, dialog, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, net, shell } = require('electron');
 
 let mainWindow = null;
 
@@ -37,6 +37,7 @@ function createWindow() {
       nodeIntegration: false,
       sandbox: true,
       spellcheck: false,
+      preload: path.join(__dirname, 'preload.cjs'),
     },
   });
   mainWindow = win;
@@ -117,6 +118,58 @@ async function maybeSuggestShortcut(win) {
     shell.writeShortcutLink(startLink, 'create', opts);
   } catch (_) {}
 }
+
+// Suporte Volt no Windows: o SDK do EmailJS roda no renderer file:// e a
+// requisição pode ser recusada pela origem opaca ("null"). O envio direto
+// pelo processo principal evita CORS/origem do renderer. Só a chave pública
+// já presente no app é usada; nenhum segredo novo entra no pacote. Endpoint,
+// serviço e template são fixos aqui para a página não virar um proxy genérico.
+const EMAILJS_PUBLIC_KEY = 'Kgh--G2bCKQhGtGc0';
+const EMAILJS_SERVICE_ID = 'service_e3x7nst';
+const EMAILJS_TEMPLATE_ID = 'template_aes7hzm';
+
+function cleanSupportText(value, maxLength) {
+  return typeof value === 'string' ? value.slice(0, maxLength) : '';
+}
+
+async function sendSupportTicket(_event, templateParams) {
+  const params = {
+    ticket_id: cleanSupportText(templateParams?.ticket_id, 32),
+    user_message: cleanSupportText(templateParams?.user_message, 8000),
+    app_version: cleanSupportText(templateParams?.app_version, 64),
+  };
+  if (!params.ticket_id || params.user_message.trim().length < 12) {
+    throw new Error('Dados do ticket inválidos');
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await net.fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        // Mesma origem opaca de uma página local; sem ela o EmailJS trata a
+        // chamada como server-side e recusa com 403.
+        Origin: 'null',
+      },
+      body: JSON.stringify({
+        lib_version: '5.0.3',
+        user_id: EMAILJS_PUBLIC_KEY,
+        service_id: EMAILJS_SERVICE_ID,
+        template_id: EMAILJS_TEMPLATE_ID,
+        template_params: params,
+      }),
+      signal: controller.signal,
+    });
+    const text = await response.text();
+    if (!response.ok) throw new Error(`EmailJS ${response.status}: ${text.slice(0, 200)}`);
+    return { ok: true, status: response.status };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+ipcMain.handle('kmz-support:send-ticket', sendSupportTicket);
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {

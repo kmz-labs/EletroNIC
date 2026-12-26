@@ -63,3 +63,18 @@ test('sem intent http puro e sem event global solto no histórico', () => {
   const support = readFileSync('js/support.js', 'utf8');
   assert.match(support, /typeof emailjs === "undefined"/, 'fallback imediato sem EmailJS');
 });
+
+test('windows: suporte Volt envia pelo processo principal com fallback', () => {
+  const main = readFileSync('electron/main.cjs', 'utf8');
+  const preload = readFileSync('electron/preload.cjs', 'utf8');
+  const support = readFileSync('js/support.js', 'utf8');
+  assert.match(main, /ipcMain\.handle\('kmz-support:send-ticket'/);
+  assert.match(main, /net\.fetch\('https:\/\/api\.emailjs\.com\/api\/v1\.0\/email\/send'/);
+  assert.match(main, /Origin: 'null'/);
+  assert.match(main, /preload: path\.join\(__dirname, 'preload\.cjs'\)/);
+  assert.match(preload, /contextBridge\.exposeInMainWorld\('kmzSupport'/);
+  assert.ok(electronPkg.build.files.includes('preload.cjs'), 'preload entra no pacote');
+  assert.match(support, /window\.kmzSupport\.sendTicket\(templateParams\)/);
+  assert.match(support, /mailto:kmzsuportt1@gmail\.com/, 'fallback por e-mail mantido');
+  assert.doesNotMatch(main, /accessToken|EMAILJS_PRIVATE|privateKey/, 'sem segredo novo');
+});
