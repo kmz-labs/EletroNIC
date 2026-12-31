@@ -8,6 +8,7 @@
     <meta name="copyright" content="© 2026 KMZ Technologies">
     <meta name="application-name" content="EletroNIC">
     <meta name="description" content="App de Eletrônica Digital desenvolvido por Kauã Mazur dos Reis (KMZ). Todos os direitos reservados.">
+    <meta name="theme-color" content="#172554">
     
     <title>EletroNIC</title>
 
@@ -402,7 +403,7 @@
             <div class="card">
                 <div style="text-align:center; padding: 20px 0;">
                     <h3 style="color:var(--primary); font-size: 1.5rem;">EletroNIC</h3>
-                    <p style="color:var(--text-muted);">Versão 1.0.7 (KMZ Release)</p>
+                    <p style="color:var(--text-muted);">Versão 1.1.0 (KMZ Release)</p>
                 </div>
                 
                 <button class="btn btn-success" style="margin-bottom: 25px; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);" onclick="openSupportModal()">
@@ -460,6 +461,40 @@
                     </div>
                 </details>
                 
+
+                <div class="kmz-appearance" style="margin-top:30px; padding-top:20px; border-top:1px solid var(--border);">
+                    <h3>Aparência</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">
+                        Escolha o modo e a cor do app. A prévia muda na hora e a escolha fica salva neste aparelho.
+                    </p>
+                    <div class="kmz-mode-row" role="group" aria-label="Modo do tema">
+                        <button type="button" data-kmz-mode="claro" aria-pressed="false">Claro</button>
+                        <button type="button" data-kmz-mode="escuro" aria-pressed="false">Escuro</button>
+                        <button type="button" data-kmz-mode="sistema" aria-pressed="false">Sistema</button>
+                    </div>
+                    <div id="kmz-swatches" aria-label="Cores prontas"></div>
+                    <div class="kmz-cor-livre">
+                        <label for="kmz-cor-input">Cor livre</label>
+                        <input type="color" id="kmz-cor-input" value="#2563eb" aria-label="Escolher qualquer cor">
+                        <button type="button" id="kmz-cor-reset">Voltar ao padrão</button>
+                    </div>
+                    <div class="kmz-preview" aria-hidden="true">
+                        <div class="kmz-preview-top">EletroNIC</div>
+                        <div class="kmz-preview-body">
+                            <button type="button" class="kmz-preview-btn" tabindex="-1">Botão</button>
+                            <span>Prévia do tema escolhido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kmz-credits" style="margin-top:30px; padding-top:20px; border-top:1px solid var(--border);">
+                    <h3 style="color:var(--primary);">Créditos KMZ</h3>
+                    <span class="version-pill">EletroNIC 1.1.0</span>
+                    <p>Criado por <strong>Kauã Mazur dos Reis</strong> — <strong>KMZ</strong>.<br>
+                    Suporte: <a href="mailto:kmzsuportt1@gmail.com">kmzsuportt1@gmail.com</a><br>
+                    © 2026 Kauã Mazur dos Reis / KMZ — todos os direitos reservados.</p>
+                </div>
+
                 <div style="margin-top:30px; padding-top:20px; border-top:1px solid var(--border);">
                     <div class="flex-between" style="margin-bottom:15px;">
                         <h3 style="color:var(--primary); margin:0;">Histórico</h3>
@@ -563,8 +598,22 @@
          nunca dispara, e NENHUM plugin nativo funciona (mesmo instalado corretamente no
          APK). Esse arquivo é gerado automaticamente pelo próprio "cordova build" e fica
          disponível em tempo de execução — só precisa ser referenciado aqui. -->
+
+    <!-- MODAL KMZ (confirmações e avisos, sem diálogo nativo) -->
+    <div id="kmz-modal-backdrop" class="kmz-modal-backdrop hidden">
+        <div class="kmz-modal" role="dialog" aria-modal="true" aria-labelledby="kmz-modal-title" aria-describedby="kmz-modal-message">
+            <div id="kmz-modal-icon" class="kmz-modal-icon" aria-hidden="true">?</div>
+            <h2 id="kmz-modal-title"></h2>
+            <p id="kmz-modal-message"></p>
+            <div class="kmz-modal-actions">
+                <button type="button" id="kmz-modal-cancel">Cancelar</button>
+                <button type="button" id="kmz-modal-confirm">Entendi</button>
+            </div>
+        </div>
+    </div>
     <script src="cordova.js"></script>
 
+    <script src="js/kmz-theme.js"></script>
     <script src="js/core.js"></script>
     <script src="js/simulator.js"></script>
     <script src="js/calculator.js"></script>

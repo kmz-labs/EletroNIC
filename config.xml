@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.kmz.eletronic" version="1.0.7" android-versionCode="10007" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:tools="http://schemas.android.com/tools">
+<widget id="com.kmz.eletronic" version="1.1.0" android-versionCode="10007" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:tools="http://schemas.android.com/tools">
     <name>EletroNIC</name>
     <description>Eletrônica digital para estudantes: portas lógicas, tabela verdade, Karnaugh, circuito, conversor e pinagem TTL.</description>
     <author email="kmzsuportt1@gmail.com">Kauã Mazur dos Reis (KMZ Technologies)</author>
@@ -10,9 +10,12 @@
     <preference name="ShowSplashScreen" value="false" />
     <preference name="SplashScreenDelay" value="0" />
     <preference name="FadeSplashScreen" value="false" />
-    <preference name="BackgroundColor" value="0xff0a0c10" />
+    <!-- Barras do sistema seguem o tema KMZ (claro/escuro/cor livre):
+         sem BackgroundColor fixo; edge-to-edge + plugin kmz-system-bars. -->
+    <preference name="AndroidEdgeToEdge" value="true" />
     <preference name="AndroidWindowSplashScreenBackground" value="#0a0c10" />
     <icon src="www/icon.png" />
+    <plugin name="com.kmz.systembars" spec="./plugins/kmz-system-bars" />
     <platform name="android"><hook type="after_prepare" src="scripts/remove-read-storage.js" />
         <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/icon.png" />
         <resource-file src="res/values/colors.xml" target="/app/src/main/res/values/colors.xml" />

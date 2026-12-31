@@ -34,7 +34,7 @@ function saveToHistory(type, expression, btn) {
     expression = typeof expression === 'string' ? expression.trim() : '';
     if (!HISTORY_TYPE_LABELS[type]) type = 'table';
     if (!expression || expression === '0' || expression === '1') {
-        alert('Não há uma expressão válida pra salvar ainda.');
+        KMZTheme.noticeDialog('Nada para salvar', 'Não há uma expressão válida pra salvar ainda.', '!');
         return;
     }
     const items = getHistoryItems();
@@ -63,9 +63,10 @@ function deleteHistoryItem(id) {
     renderHistoryList();
 }
 
-function clearHistory() {
+async function clearHistory() {
     if (getHistoryItems().length === 0) return;
-    if (!confirm('Tem certeza que quer apagar todo o histórico? Essa ação não pode ser desfeita.')) return;
+    const ok = await KMZTheme.confirmDialog('Apagar histórico', 'Tem certeza que quer apagar todo o histórico? Essa ação não pode ser desfeita.', 'Apagar tudo', true);
+    if (!ok) return;
     saveHistoryItems([]);
     renderHistoryList();
 }

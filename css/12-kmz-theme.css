@@ -1,0 +1,101 @@
+/* --- PADRÃO KMZ: temas claro/escuro/sistema + cor livre (js/kmz-theme.js) ---
+   As variáveis vêm do JS; aqui ficam só os ajustes que as folhas antigas
+   tinham fixos no escuro, para o claro e a cor escolhida valerem em tudo,
+   incluindo topo, menu inferior e barras (safe-area). Canvas/PDF seguem
+   brancos de propósito: são o desenho exportado, não a interface. */
+html { background: var(--bg); }
+body { padding-top: env(safe-area-inset-top); }
+header { background: var(--header, var(--surface)); }
+header h1 {
+    background: none; -webkit-text-fill-color: var(--on-header, var(--text));
+    color: var(--on-header, var(--text)); text-shadow: none;
+}
+header svg { fill: var(--on-header, var(--primary)) !important; }
+nav {
+    background: var(--surface);
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.nav-btn.active svg { filter: none; }
+.kmz-logo-text { filter: none; }
+@keyframes pulseLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+/* Aparência (aba Ajuda) */
+.kmz-appearance h3 { color: var(--primary); }
+.kmz-mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.kmz-mode-row button, .kmz-swatch {
+    min-height: 48px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface-light); color: var(--text); font: inherit;
+    font-size: 0.9rem; font-weight: 650; cursor: pointer; padding: 8px;
+}
+.kmz-mode-row button[aria-pressed="true"], .kmz-swatch[aria-pressed="true"] {
+    border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: -2px;
+}
+#kmz-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.kmz-swatch { display: flex; align-items: center; gap: 8px; text-align: left; }
+.kmz-swatch i { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 1px solid var(--border); }
+.kmz-cor-livre { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kmz-cor-livre label { color: var(--text-muted); font-size: 0.9rem; font-weight: 650; }
+#kmz-cor-input {
+    width: 64px; height: 48px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface-light); padding: 4px; cursor: pointer;
+}
+#kmz-cor-reset {
+    min-height: 48px; border-radius: 12px; border: 1px solid var(--border);
+    background: none; color: var(--text); font: inherit; font-weight: 650;
+    cursor: pointer; padding: 8px 16px;
+}
+.kmz-preview {
+    margin-top: 14px; border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; background: var(--bg); color: var(--text);
+}
+.kmz-preview-top { background: var(--header); color: var(--on-header); padding: 10px 14px; font-weight: 800; }
+.kmz-preview-body { padding: 12px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kmz-preview-btn {
+    background: var(--primary); color: var(--on-primary, #fff); border: none;
+    border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 750;
+}
+.kmz-preview-body span { color: var(--text-muted); font-size: 0.9rem; }
+
+/* Créditos KMZ */
+.kmz-credits { text-align: center; }
+.kmz-credits .version-pill {
+    display: inline-block; background: var(--primary); color: var(--on-primary, #fff);
+    border-radius: 99px; padding: 5px 14px; font-size: 0.85rem; font-weight: 750;
+}
+.kmz-credits p { color: var(--text-muted); font-size: 0.92rem; margin-top: 10px; line-height: 1.55; }
+.kmz-credits strong { color: var(--text); }
+.kmz-credits a { color: var(--accent); font-weight: 700; }
+
+/* Modal próprio KMZ (nunca confirm/alert nativos) */
+body.kmz-modal-open { overflow: hidden; }
+.kmz-modal-backdrop {
+    position: fixed; inset: 0; z-index: 200; display: flex; align-items: center;
+    justify-content: center; padding: 20px; background: rgba(0,0,0,.55);
+    backdrop-filter: blur(3px);
+}
+.kmz-modal-backdrop.hidden { display: none !important; }
+.kmz-modal {
+    width: 100%; max-width: 420px; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-top: 5px solid var(--primary);
+    border-radius: 22px; padding: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    animation: kmz-modal-in .18s ease-out;
+}
+@keyframes kmz-modal-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.kmz-modal-icon {
+    width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; background: var(--primary); color: var(--on-primary, #fff);
+    font-size: 23px; font-weight: 850; margin-bottom: 12px;
+}
+.kmz-modal.danger { border-top-color: var(--danger); }
+.kmz-modal.danger .kmz-modal-icon { background: var(--danger); color: #fff; }
+.kmz-modal h2 { margin: 0 0 8px; font-size: 1.2rem; border: none; padding: 0; }
+.kmz-modal h2::before { display: none; }
+.kmz-modal p { margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+.kmz-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kmz-modal-actions.single { grid-template-columns: 1fr; }
+.kmz-modal-actions button {
+    min-height: 50px; border-radius: 14px; font: inherit; font-weight: 750; cursor: pointer;
+}
+#kmz-modal-confirm { background: var(--primary); color: var(--on-primary, #fff); border: 1px solid var(--primary); }
+#kmz-modal-confirm.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+#kmz-modal-cancel { background: var(--surface-light); color: var(--text); border: 1px solid var(--border); }

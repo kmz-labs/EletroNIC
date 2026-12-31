@@ -202,7 +202,7 @@ function addExpressionHeader(sourceCanvas, expression, theme) {
 // a imagem inteira na página SEM esticar/distorcer (mesma proporção largura/altura do
 // canvas original), evitando o problema classico de "imagem quebrada" em PDF.
 function exportCanvasToPDF(canvas, title, btn) {
-    if (!canvas) { alert('Nada para exportar ainda. Gere o conteúdo primeiro e tente de novo.'); return; }
+    if (!canvas) { KMZTheme.noticeDialog('Nada para exportar', 'Gere o conteúdo primeiro e tente de novo.', '!'); return; }
     // Feedback imediato: dá pra saber na hora que o toque foi registrado, mesmo antes de
     // qualquer geração/entrega de fato acontecer (ajuda a diferenciar "não reagiu ao toque"
     // de "reagiu, mas a entrega falhou depois").
@@ -212,7 +212,7 @@ function exportCanvasToPDF(canvas, title, btn) {
     const restoreBtn = () => { if (btn) setTimeout(() => { btn.innerText = btnOriginalText; }, 800); };
 
     if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert('Não foi possível carregar o gerador de PDF do app. Feche e abra o EletroNIC e tente novamente.');
+        KMZTheme.noticeDialog('PDF indisponível', 'Não foi possível carregar o gerador de PDF do app. Feche e abra o EletroNIC e tente novamente.', '!');
         restoreBtn();
         return;
     }
@@ -247,7 +247,7 @@ function exportCanvasToPDF(canvas, title, btn) {
             // Rede de segurança extra: mesmo com o try/catch interno do deliverPDF, garante
             // que nenhuma rejeição de Promise escape silenciosamente.
             console.error('Erro inesperado ao entregar o PDF:', err);
-            alert('Ocorreu um erro inesperado ao gerar o PDF. Tente novamente.');
+            KMZTheme.noticeDialog('Erro ao gerar PDF', 'Ocorreu um erro inesperado ao gerar o PDF. Tente novamente.', '!');
         })
         .finally(restoreBtn);
 }
@@ -354,7 +354,7 @@ async function deliverPDF(doc, filename, canvas) {
         if (typeof window !== 'undefined' && window.kmzExport && window.kmzExport.savePdf) {
             const bytes = new Uint8Array(await blob.arrayBuffer());
             const saved = await window.kmzExport.savePdf(filename, bytes);
-            alert('PDF salvo em Downloads: ' + (saved.filename || filename));
+            KMZTheme.noticeDialog('PDF salvo', 'PDF salvo em Downloads: ' + (saved.filename || filename));
             return;
         }
 
@@ -399,7 +399,7 @@ async function deliverPDF(doc, filename, canvas) {
     // Não foi possível salvar/compartilhar o PDF automaticamente neste aparelho. Em vez de
     // tentar mais truques de navegação (que já causaram uma tela travada antes), mostramos
     // a mesma visualização em imagem que já funciona de forma confiável no app.
-    alert('Não foi possível salvar/compartilhar o PDF automaticamente neste aparelho. Mostrando como imagem — você pode tirar um print pra salvar.');
+    KMZTheme.noticeDialog('Salvar como imagem', 'Não foi possível salvar/compartilhar o PDF automaticamente neste aparelho. Mostrando como imagem — você pode tirar um print pra salvar.', '!');
     if (canvas && typeof showImageModal === 'function') {
         showImageModal(canvas.toDataURL('image/png'));
     }
@@ -435,7 +435,7 @@ function exportKMapPDF(btn) {
 
 function exportCircuitPDF(btn) {
     const expr = document.getElementById('circuit-expression-display').innerText.trim();
-    if (!expr) { alert('Gere um circuito primeiro (exemplo, Tabela ou Mapa K) e depois exporte o PDF.'); return; }
+    if (!expr) { KMZTheme.noticeDialog('Gere um circuito primeiro', 'Use um exemplo, a Tabela ou o Mapa K e depois exporte o PDF.', '!'); return; }
     // Redesenha antes de exportar: canvas ainda em branco/redimensionado
     // gerava PDF vazio ou nenhum arquivo perceptível no Windows.
     if (typeof drawCircuit === 'function') drawCircuit(expr);

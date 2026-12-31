@@ -63,7 +63,7 @@ function sendSupportTicket() {
     const templateParams = {
         ticket_id: generatedTicket,
         user_message: fullMessageWithEmail,
-        app_version: (typeof APP_VERSION !== "undefined" ? APP_VERSION : "1.0.7") + " (KMZ 2026)"
+        app_version: (typeof APP_VERSION !== "undefined" ? APP_VERSION : "1.1.0") + " (KMZ 2026)"
     };
 
     const showFallback = function(error) {
